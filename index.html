@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZapScript Pro — Viral Script & Production Guide Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Living Warm Aurora Backdrop -->
+  <div class="aurora-stage" aria-hidden="true">
+    <div class="light-blade blade-1"></div>
+    <div class="light-blade blade-2"></div>
+    <div class="light-blade blade-3"></div>
+    <div class="light-blade blade-4"></div>
+    <svg class="film-grain" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <filter id="aurora-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#aurora-grain)" />
+    </svg>
+    <div class="aurora-vignette"></div>
+  </div>
+
+  <!-- Confetti Overlay -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Content Stage -->
+  <main class="stage">
+    <header class="nav">
+      <a href="#" class="brand">
+        <span class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span>ZapScript Pro</span>
+      </a>
+    </header>
+
+    <section class="hero">
+      <h1 class="hero-title">Viral Script <span class="accent">generator</span></h1>
+      <p>Get your viral script in seconds.</p>
+    </section>
+
+    <section class="panel-wrapper" aria-label="Viral Script Generator Form">
+      <div class="glass-panel">
+        <form id="script-form" class="script-form" novalidate>
+          <!-- 1. Upload your Video -->
+          <div class="field-block">
+            <label for="video-upload" class="field-label">
+              Upload your Video <span class="req">*</span>
+            </label>
+            <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload your Video">
+              <input
+                type="file"
+                id="video-upload"
+                name="Upload your Video "
+                accept="video/*"
+                class="file-input-hidden"
+                required
+              />
+              <div id="dropzone-empty" class="dropzone-content">
+                <div class="upload-icon-wrap">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                </div>
+                <div class="dropzone-title">Click to upload or drag &amp; drop reference video</div>
+                <div class="dropzone-sub">MP4, MOV, or WEBM</div>
+              </div>
+
+              <div id="dropzone-selected" class="dropzone-selected" style="display: none;">
+                <div class="file-info">
+                  <span class="file-badge">VIDEO</span>
+                  <div>
+                    <div id="file-name" class="file-name">video.mp4</div>
+                    <div id="file-size" class="file-size">0 MB</div>
+                  </div>
+                </div>
+                <button type="button" id="remove-file-btn" class="remove-file-btn" title="Remove video">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. What's your topic? -->
+          <div class="field-block">
+            <label for="topic-input" class="field-label">
+              What's your topic? <span class="req">*</span>
+            </label>
+            <input
+              type="text"
+              id="topic-input"
+              name="What's your topic? "
+              class="field-input"
+              placeholder="Write down your next reel topic."
+              required
+            />
+          </div>
+
+          <!-- 3 & 4. Target format + Brand value -->
+          <div class="grid-two">
+            <div class="field-block">
+              <label for="target-format" class="field-label">
+                Target format <span class="req">*</span>
+              </label>
+              <div class="select-wrap">
+                <select id="target-format" name="Target format ." class="field-select" required>
+                  <option value="" disabled selected>Select format</option>
+                  <option value="Reel">Reel</option>
+                  <option value="Story ">Story</option>
+                  <option value="IGTV ">IGTV</option>
+                  <option value="Post">Post</option>
+                </select>
+                <span class="select-arrow">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <label for="brand-value" class="field-label">
+                Brand value <span class="req">*</span>
+              </label>
+              <div class="select-wrap">
+                <select id="brand-value" name="Brand value " class="field-select" required>
+                  <option value="" disabled selected>Select brand voice</option>
+                  <option value="Professional ">Professional</option>
+                  <option value="Casual ">Casual</option>
+                  <option value="Trendy ">Trendy</option>
+                  <option value="Educational ">Educational</option>
+                </select>
+                <span class="select-arrow">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 & 6. Timing Duration (in seconds) + Language -->
+          <div class="grid-two">
+            <div class="field-block">
+              <label for="timing-duration" class="field-label">
+                Timing Duration (in seconds) <span class="req">*</span>
+              </label>
+              <input
+                type="number"
+                id="timing-duration"
+                name="Timing duration "
+                class="field-input"
+                placeholder="e.g. 30, 45, 60"
+                min="1"
+                step="1"
+                required
+              />
+            </div>
+
+            <div class="field-block">
+              <label for="script-language" class="field-label">
+                Language <span class="req">*</span>
+              </label>
+              <div class="select-wrap">
+                <select id="script-language" name="Language " class="field-select" required>
+                  <option value="" disabled selected>Select language</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="Hinglish">Hinglish</option>
+                  <option value="English">English</option>
+                  <option value="Desi English">Desi English</option>
+                  <option value="Desi Hindi">Desi Hindi</option>
+                  <option value="Desi Hinglish">Desi Hinglish</option>
+                </select>
+                <span class="select-arrow">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7 & 8. Your target audience + Current follower -->
+          <div class="grid-two">
+            <div class="field-block">
+              <label for="target-audience" class="field-label">
+                Your target audience <span class="req">*</span>
+              </label>
+              <input
+                type="text"
+                id="target-audience"
+                name="Your target audience "
+                class="field-input"
+                placeholder="e.g. Startup founders, creators, students"
+                required
+              />
+            </div>
+
+            <div class="field-block">
+              <label for="current-followers" class="field-label">
+                Current follower <span class="req">*</span>
+              </label>
+              <input
+                type="number"
+                id="current-followers"
+                name="Current follower "
+                class="field-input"
+                placeholder="XXXX"
+                min="0"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" id="submit-btn" class="submit-btn">
+            <span>Generate Viral Scripts &amp; Guide</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Loading Indicator -->
+        <div id="loading-box" class="loading-box" role="status" aria-live="polite">
+          <div class="spinner"></div>
+          <span>Generating your viral scripts &amp; production guide PDFs...</span>
+        </div>
+
+        <!-- Dual PDF Result Showcase -->
+        <div id="result-box" class="result-box" aria-live="polite">
+          <div class="celebration-header">
+            <div class="celebration-title">🎉 Congratulations!</div>
+            <div class="celebration-subtitle">Aapke dono PDFs successfully generate ho gaye hain! 🚀</div>
+          </div>
+
+          <div id="pdf-cards-grid" class="pdf-cards-grid"></div>
+
+          <div class="celebration-notes">
+            <div>✅ Dono PDFs ko download karein aur filming shuru karein.</div>
+            <div class="celebration-thanks">Thank you for using ZapScript Pro. ❤️</div>
+          </div>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error-box" class="error-box" role="alert"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      ZapScript Pro
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
